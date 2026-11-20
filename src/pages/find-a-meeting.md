@@ -1,7 +1,6 @@
 ---
-title: "Find a Meeting"
+title: Find a Meeting
 ---
-
 **FIND AN A.A. MEETING:**
 
 [Search A.A. Meeting in Greater Cincinnati (Districts 1-10, 12, 13 & 28).](https://aacincinnati.org/meetings/)
@@ -12,7 +11,7 @@ title: "Find a Meeting"
 
 [View A.A. Meeting List for Fairfield, Hamilton, Oxford (District #12-13)](http://www.aadistrict12and13.org/Dist1213meetingst.htm). Also Darrtown, Harrison, Ross, & Miamitown
 
-View A.A. Meeting List for Covington, Piqua, Sidney, and Troy (District #21) 937.622.1294 or d21dcm@aaarea56.org
+View A.A. Meeting List for Covington, Piqua, Sidney, and Troy (District #21) 937.623.1294 or [d21dcm@aaarea56.org](mailto:d21dcm@aaarea56.org)
 
 [Celina, Coldwater, Ft. Recovery, Greenville, Minster, St. Marys, Van Wert, and Wapakoneta Phone (419) 378-4962 (District #23).](http://www.aaohio-triarea.org/)
 
