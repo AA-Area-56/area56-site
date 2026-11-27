@@ -1,0 +1,40 @@
+# Publishes everything on staging to the live site.
+#
+# To release: repo → Actions → "Release to live" → Run workflow.
+#
+# main is moved forward to match staging exactly. If main has changes that
+# aren't on staging (someone edited main directly), the release stops rather
+# than overwrite them; merge main into staging first, then run it again.
+name: Release to live
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: staging
+          fetch-depth: 0
+      - name: Fast-forward main to staging
+        run: |
+          if ! git merge-base --is-ancestor origin/main origin/staging; then
+            echo "::error::main has changes that are not on staging. Merge main into staging, check the staging site, then release again."
+            exit 1
+          fi
+          if [ "$(git rev-parse origin/main)" = "$(git rev-parse origin/staging)" ]; then
+            echo "Live is already up to date with staging."
+          fi
+          git push origin origin/staging:refs/heads/main
+
+  # A push made with the workflow's own token doesn't trigger other workflows,
+  # so call the deploy directly.
+  deploy:
+    needs: release
+    uses: ./.github/workflows/deploy.yml

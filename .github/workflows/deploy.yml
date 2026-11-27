@@ -1,17 +1,25 @@
 # Builds the site with Eleventy and publishes it to GitHub Pages.
-# Runs on every push to main (each Pages CMS save is a push), and every night
-# so "upcoming" lists stay current even when nobody edits anything.
-# (The site also hides past events in the browser.)
 #
-# Setup: repo Settings → Pages → Source: "GitHub Actions",
-# then set the custom domain to aaarea56.org and turn on "Enforce HTTPS".
+# One Pages site holds two copies of the site:
+#   main    → the live site         (e.g. https://aa-area-56.github.io/area56-site/)
+#   staging → a preview, /staging/  (e.g. https://aa-area-56.github.io/area56-site/staging/)
+# Every run builds BOTH branches, so a change to either one redeploys everything.
+#
+# Runs on every push to main or staging (each Pages CMS save is a push), when
+# release.yml promotes staging to main, and every night so "upcoming" lists
+# stay current even when nobody edits anything. (The site also hides past
+# events in the browser.)
+#
+# Setup: repo Settings → Pages → Source: "GitHub Actions". Under Settings →
+# Environments → github-pages, allow deployments from both main and staging.
 name: Build and deploy
 on:
   push:
-    branches: [main]
+    branches: [main, staging]
   schedule:
     - cron: "17 9 * * *"
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -27,20 +35,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: live
+      - uses: actions/checkout@v5
+        with:
+          ref: staging
+          path: staging
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+          cache-dependency-path: |
+            live/package-lock.json
+            staging/package-lock.json
       - id: pages
         uses: actions/configure-pages@v5
+
       # base_path is "/area56-site" on the github.io URL, "" once a custom domain is set
-      - run: npm run build
+      - name: Build live site (main)
+        working-directory: live
+        run: npm ci && npm run build
         env:
           PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
+
+      - name: Build staging site into /staging/
+        working-directory: staging
+        run: npm ci && npx @11ty/eleventy --output=../live/_site/staging
+        env:
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/staging/
+          SITE_ENV: staging
+
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: live/_site
 
   deploy:
     needs: build

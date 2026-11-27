@@ -29,6 +29,7 @@ h1 { font-size: 2rem; margin: 0 0 0.5rem; }
 h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
 .skip { position: absolute; left: -999px; }
+.staging-banner { background: #ffd23f; color: #1b1f24; text-align: center; font-weight: 600; padding: 0.5rem 1rem; }
 .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem 1rem; z-index: 10; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lede { font-size: 1.15rem; color: var(--muted); max-width: 46rem; }

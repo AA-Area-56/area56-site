@@ -5,10 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ site.tagline }}">
+  {%- if isStaging %}
+  <meta name="robots" content="noindex, nofollow">
+  {%- endif %}
   <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/launch-elements"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  {%- if isStaging %}
+  <div class="staging-banner" role="note">Staging preview: changes here are not live yet.</div>
+  {%- endif %}
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/">

@@ -7,14 +7,18 @@ permalink: /contact/
 <div class="two-col">
   <section class="panel">
     <h2>Send a message</h2>
-    <p>Messages go to the {{ site.contact_form_recipient }}. To reach a specific trusted servant, see the <a href="/trusted-servants/">trusted servants list</a>.</p>
-    <form name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company" class="form">
-      <p hidden><label>Leave this empty <input name="company"></label></p>
-      <label>Your name <input name="name" autocomplete="name" required></label>
-      <label>Your email <input type="email" name="email" autocomplete="email" required></label>
-      <label>Message <textarea name="message" rows="6" required></textarea></label>
-      <button type="submit" class="button">Send message</button>
-    </form>
+    <p>Messages go to the {{ site.contact_form_recipient }}. To reach a specific trusted servant, see the <a
+        href="/trusted-servants/">trusted servants list</a>.</p>
+    <launch-form url="wss://elements.launchscout.com/socket" form-id="3f51b403-109c-4ab7-9779-4acc266b4359">
+      <form name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company"
+        class="form">
+        <p hidden><label>Leave this empty <input name="company"></label></p>
+        <label>Your name <input name="name" autocomplete="name" required></label>
+        <label>Your email <input type="email" name="email" autocomplete="email" required></label>
+        <label>Message <textarea name="message" rows="6" required></textarea></label>
+        <button type="submit" class="button">Send message</button>
+      </form>
+    </launch-form>
   </section>
   <section class="panel">
     <h2>By mail</h2>

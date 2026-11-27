@@ -6,6 +6,9 @@ export default function (eleventyConfig) {
   // https://aa-area-56.github.io/area56-site/
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
+  // Set by the deploy workflow when building the staging branch into /staging/.
+  eleventyConfig.addGlobalData("isStaging", process.env.SITE_ENV === "staging");
+
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/uploads": "uploads" });
