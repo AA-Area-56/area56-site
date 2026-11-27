@@ -21,7 +21,6 @@ Officer edits in Pages CMS ──► commit to GitHub ──► GitHub Actions r
   | `src/pages/` | Pages | `/<file-name>/` |
 - **Design** lives in `src/_includes/` and `src/css/`. Editors can't reach it, so the site keeps looking consistent.
 - **Editor forms** are defined in `.pages.yml`.
-- **Staging and live**: editors save to the `staging` branch, which is published as a preview at `/staging/` (with a yellow "Staging preview" banner, hidden from search engines). When it looks right, someone runs **Actions → Release to live → Run workflow**, which moves `main` (the live site) up to match `staging`. See `.github/workflows/release.yml`.
 - **Past events** are hidden by `src/js/upcoming.js` in the browser. A nightly rebuild also keeps the lists current (`.github/workflows/deploy.yml`, which also deploys on every push).
 
 ## Run it locally
@@ -36,8 +35,7 @@ npm start          # http://localhost:8080
 1. Create a GitHub organization for the Area (for example `aaarea56`) and push this repo to it.
 2. In the repo's Settings → Pages, set Source to **GitHub Actions**. The build is defined in `.github/workflows/deploy.yml`.
 3. In the same screen, set the custom domain to `aaarea56.org` and point the domain's DNS at GitHub Pages ([instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)). Turn on "Enforce HTTPS" once the certificate is issued.
-4. Create a `staging` branch from `main`. Under Settings → Environments → github-pages, allow deployments from both `main` and `staging`.
-5. Install the Pages CMS GitHub App on the organization ([app.pagescms.org](https://app.pagescms.org)).
+4. Install the Pages CMS GitHub App on the organization ([app.pagescms.org](https://app.pagescms.org)).
 
 ## Editor accounts: one per position, not per person
 
